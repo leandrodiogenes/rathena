@@ -5804,10 +5804,10 @@ char pc_checkadditem( const map_session_data* sd, t_itemid nameid, int32 amount 
  * @param sd
  * @return Number of empty slots
  *------------------------------------------*/
-uint8 pc_inventoryblank( const map_session_data* sd )
+uint16 pc_inventoryblank( const map_session_data* sd )
 {
 	uint16 i;
-	uint8 b;
+	uint16 b;
 
 	nullpo_ret(sd);
 
