@@ -1881,7 +1881,17 @@ uint8 pc_isequip( const map_session_data* sd, int32 n )
 			}
 	}
 
-	if(item->elv && sd->status.base_level < static_cast<uint32>(item->elv))
+	// Option 500 lowers only this item's minimum equip level. Random-option
+	// scripts run after equipping, so the requirement must be checked here.
+	uint32 minimum_equip_level = item->elv;
+	for (const s_item_randomoption& option : sd->inventory.u.items_inventory[n].option) {
+		if (option.id == 500 && option.value > 0) {
+			const uint32 reduction = static_cast<uint32>(option.value);
+			minimum_equip_level = reduction >= minimum_equip_level ? 1 : minimum_equip_level - reduction;
+			break;
+		}
+	}
+	if(minimum_equip_level && sd->status.base_level < minimum_equip_level)
 		return ITEM_EQUIP_ACK_FAILLEVEL;
 	if(item->elvmax && sd->status.base_level > static_cast<uint32>(item->elvmax))
 		return ITEM_EQUIP_ACK_FAILLEVEL;
