@@ -4368,6 +4368,9 @@ void pc_bonus(map_session_data *sd,int32 type,int32 val)
 				sd->bonus.unstripable_equip |= EQP_WEAPON;
 			break;
 		case SP_UNSTRIPABLE:
+			if (sd->state.lr_flag != LR_FLAG_ARROW)
+				sd->bonus.unstripable_equip |= EQP_WEAPON|EQP_SHIELD|EQP_ARMOR|EQP_HELM|EQP_ACC|EQP_SHADOW_GEAR;
+			break;
 		case SP_UNSTRIPABLE_ARMOR:
 			if (sd->state.lr_flag != LR_FLAG_ARROW)
 				sd->bonus.unstripable_equip |= EQP_ARMOR;
@@ -10451,6 +10454,8 @@ int64 pc_readparam( const map_session_data* sd, int64 type )
 		case SP_CRIT_ATK_RATE:   val = sd->bonus.crit_atk_rate; break;
 		case SP_UNSTRIPABLE_WEAPON: val = (sd->bonus.unstripable_equip&EQP_WEAPON)?1:0; break;
 		case SP_UNSTRIPABLE:
+			val = (sd->bonus.unstripable_equip & (EQP_WEAPON|EQP_SHIELD|EQP_ARMOR|EQP_HELM|EQP_ACC|EQP_SHADOW_GEAR)) == (EQP_WEAPON|EQP_SHIELD|EQP_ARMOR|EQP_HELM|EQP_ACC|EQP_SHADOW_GEAR) ? 1 : 0;
+			break;
 		case SP_UNSTRIPABLE_ARMOR:
 			val = (sd->bonus.unstripable_equip&EQP_ARMOR)?1:0;
 			break;

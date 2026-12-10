@@ -711,7 +711,7 @@ public:
 		int32 sp_gain_value, hp_gain_value, magic_sp_gain_value, magic_hp_gain_value, long_sp_gain_value, long_hp_gain_value;
 		uint16 unbreakable;	// chance to prevent ANY equipment breaking [celest]
 		uint16 unbreakable_equip; //100% break resistance on certain equipment
-		uint16 unstripable_equip;
+		uint32 unstripable_equip;
 		int32 fixcastrate, varcastrate, delayrate; // n/100
 		int32 add_fixcast, add_varcast; // in milliseconds
 		int32 ematk; // matk bonus from equipment
